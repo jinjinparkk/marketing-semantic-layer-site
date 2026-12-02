@@ -410,9 +410,9 @@
       "week": "2026-12-16",
       "track": "AE",
       "title": "url_history · name_history (I3)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-02",
+      "note": "int_ads__url_history (26행 · 소재 20 · 버전 6) · int_campaigns__name_history (I3 이름 2기간), 기간 겹침 테스트"
     },
     {
       "id": "t207",
@@ -420,9 +420,9 @@
       "week": "2026-12-16",
       "track": "AE",
       "title": "sessions_mapped — 단계별 세션 수 = 검증값",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-02",
+      "note": "id 331,975 · url 321,115 (6/1 추정 3,183) · Naver 미연결 44,939 · 못 찾음 0 → Google · Meta 100%, 정답지와 일치 (1건 = 세션 ID 겹침)"
     },
     {
       "id": "t208",
@@ -432,7 +432,7 @@
       "title": "매핑 우선순위 · 귀속 · macro 단위 테스트",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "12-02 매핑 우선순위 단위 테스트(세션 8개) 먼저 완료. 귀속 · macro 남음"
     },
     {
       "id": "t209",
