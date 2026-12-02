@@ -258,6 +258,14 @@ main{padding-top:36px}
 .log details.arch[open] summary{border-bottom:1px solid var(--grid)}
 .log .arch-body{padding:8px 22px 22px;font-size:14px}
 @media (max-width:760px){.log details.arch{margin-left:0}}
+/* 주간 기록 글 안의 표 · 원본 줄 (12-02) */
+.rt-tbl{overflow-x:auto;margin:6px 0 10px}
+.rt-tbl table{border-collapse:collapse;font-size:13px;min-width:60%}
+.rt-tbl th,.rt-tbl td{padding:6px 12px;border-bottom:1px solid var(--grid);text-align:left;vertical-align:top}
+.rt-tbl th{font-size:12px;color:var(--muted);font-weight:700;border-bottom:1.5px solid var(--border)}
+.rt-tbl td{font-variant-numeric:tabular-nums}
+.rt-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:6px;padding:6px 10px;margin:3px 0;word-break:break-all}
+.rt-code.l1{margin-left:16px}.rt-code.l2{margin-left:32px}
 /* 주간 기록 회차 접기 (12-02) — 기본 접힘, 제목 줄을 누르면 펼친다 */
 details.log{padding:14px 0}
 details.log:first-child{padding-top:6px}

@@ -146,12 +146,24 @@ function initTheme(btn) {
 
 // 주간 기록 글을 보기 좋게: ━━ 제목 ━━ · 【 소제목 】 · ①/1) 번호 · ·/-/▸ 목록 · → 화살표
 // ▣ 상자 | 설명 / ↓ 연결 설명 (흐름도) · 앞 공백 2칸 = 한 단계 들여쓰기
+// 12-02: | 칸 | 칸 | 줄이 이어지면 표 (첫 줄 = 머리글, |---| 줄은 무시) · ` 로 시작하면 원본 그대로(고정폭, URL 등)
 function richText(src) {
   const out = [], GAP = '<i class="rt-gap"></i>';
   const inline = t => esc(t).replace(/^([^:·\-()]{1,14}):\s/, '<b>$1:</b> ');
+  let rows = [];
+  const flush = () => {
+    if (!rows.length) return;
+    const [head, ...body] = rows;
+    out.push(`<div class="rt-tbl"><table><thead><tr>${head.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+      body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    rows = [];
+  };
   for (const raw of String(src ?? '').split('\n')) {
     const lv = Math.min(3, Math.floor(raw.match(/^\s*/)[0].length / 2)), t = raw.trim();
     let m;
+    if (/^\|.*\|$/.test(t)) { if (!/^\|[\s\-:|]+\|$/.test(t)) rows.push(t.slice(1, -1).split('|').map(c => c.trim())); continue; }
+    flush();
+    if (t.startsWith('`')) { out.push(`<div class="rt-code l${lv}">${esc(t.replace(/^`\s?/, ''))}</div>`); continue; }
     if (!t) { if (out.length && out[out.length - 1] !== GAP) out.push(GAP); continue; }
     if ((m = t.match(/^━+\s*(.+?)\s*━+$/))) out.push(`<h4 class="rt-h">${esc(m[1])}</h4>`);
     else if ((m = t.match(/^【\s*(.+?)\s*】$/))) out.push(`<h5 class="rt-sub">${esc(m[1])}</h5>`);
@@ -162,6 +174,7 @@ function richText(src) {
     else if ((m = t.match(/^→\s*(.*)$/))) out.push(`<div class="rt-li rt-arrow l${lv}"><span class="rt-m">→</span><span>${inline(m[1])}</span></div>`);
     else out.push(`<div class="rt-p l${lv}">${inline(t)}</div>`);
   }
+  flush();
   while (out[out.length - 1] === GAP) out.pop();
   return out.join('');
 }
