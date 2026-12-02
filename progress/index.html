@@ -115,7 +115,7 @@
   document.getElementById('logs').innerHTML = keys.length ? keys.map(k => {
     const lg = data.logs[k], w = data.weeks.find(x => x.report === k);
     // 회차마다 접기 (기본 접힘) — 제목 줄만 보이고 누르면 펼친다
-    return `<details class="log"><summary class="when">${md(k)} 보고<small>${esc(w?.title || '')}</small><small>${w ? period(w) : ''}</small></summary><div><dl>
+    return `<details class="log"><summary class="when">${md(k)} 보고<small>${esc(lg.title || w?.title || '')}</small><small>${esc(lg.period || (w ? period(w) : ''))}</small></summary><div><dl>
       ${Object.entries(L).filter(([f]) => lg[f]).map(([f, n]) => `<dt>${n}</dt><dd class="rt">${richText(lg[f])}</dd>`).join('')}</dl>
       ${lg.arch ? `<details class="arch"><summary><span class="ar-ic">◆</span>아키텍처 관점으로 보기</summary><div class="arch-body rt">${richText(lg.arch)}</div></details>` : ''}</div></details>`;
   }).join('') : '<p class="muted">아직 기록 없음</p>';
