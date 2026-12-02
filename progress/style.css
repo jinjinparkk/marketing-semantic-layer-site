@@ -258,3 +258,12 @@ main{padding-top:36px}
 .log details.arch[open] summary{border-bottom:1px solid var(--grid)}
 .log .arch-body{padding:8px 22px 22px;font-size:14px}
 @media (max-width:760px){.log details.arch{margin-left:0}}
+/* 주간 기록 회차 접기 (12-02) — 기본 접힘, 제목 줄을 누르면 펼친다 */
+details.log{padding:14px 0}
+details.log:first-child{padding-top:6px}
+details.log>summary.when{cursor:pointer;list-style:none;margin-bottom:0;padding:4px 0}
+details.log>summary.when::-webkit-details-marker{display:none}
+details.log>summary.when::after{content:'펼치기 ▾';margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+details.log[open]>summary.when::after{content:'접기 ▴'}
+details.log[open]>summary.when{margin-bottom:10px}
+details.log>summary.when:hover{color:var(--accent)}
