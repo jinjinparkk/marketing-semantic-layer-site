@@ -250,9 +250,9 @@
       "week": "2026-11-25",
       "track": "DE",
       "title": "브랜치 규칙 · 첫 PR · master 병합",
-      "status": "doing",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-02",
+      "note": "PR #1 #3 #5 #7 #9 #11 순서대로 master 병합 (merge commit)"
     },
     {
       "id": "t112",
