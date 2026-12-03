@@ -430,9 +430,9 @@
       "week": "2026-12-16",
       "track": "AE",
       "title": "매핑 우선순위 · 귀속 · macro 단위 테스트",
-      "status": "todo",
-      "done_on": "",
-      "note": "12-02 매핑 우선순위 단위 테스트(세션 8개) 먼저 완료. 귀속 · macro 남음"
+      "status": "done",
+      "done_on": "2026-12-03",
+      "note": "12-03 macro 단위 테스트(url_match_key 8 · micros_to_currency 4) 완료 — DuckDB decimal → DOUBLE 문제 발견 · 수정. 귀속 단위 테스트는 t301 에서"
     },
     {
       "id": "t209",
@@ -440,9 +440,9 @@
       "week": "2026-12-16",
       "track": "DE",
       "title": "원천 품질 테스트 · source freshness",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-03",
+      "note": "12-03 매체 _loaded_at 26h/50h · GA4 이벤트 시각 48h/72h, 원천 키 not_null. CI 는 매체만"
     },
     {
       "id": "t210",
@@ -450,9 +450,9 @@
       "week": "2026-12-16",
       "track": "AE",
       "title": "정답지(answer_key) seed · 정답지 대조 테스트 (매핑 단계별 세션 수 · 1.27배 · P1~P3)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-03",
+      "note": "12-03 정답 10항목 대조(매핑 단계별 방문 · I4 · 이벤트 · 주문 · 매체 전환) 일치. 1.27배는 t302, P1~P3 는 t405 에서 같은 seed 에 추가"
     },
     {
       "id": "m3",
