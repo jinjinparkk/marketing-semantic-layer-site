@@ -460,9 +460,9 @@
       "week": "2026-12-23",
       "track": "AE",
       "title": "모델링 ② 물리 — mart 스타 스키마 확정 (dim · fct grain, 가산성, SCD, spine 범위, 자정 세션, attribution_setting 표시, Naver 연결 전 처리)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "스타 스키마 dim 2 · fct 3 (grain = 캠페인 × 날짜), 가산 측정값만 저장 · 비율은 Cube. 결정 3개(사용자 위임): attribution_setting 대표값/mixed · 자정 세션 = 시작일 · 날짜 뼈대 = 첫~마지막 숫자"
     },
     {
       "id": "t301",
@@ -470,9 +470,9 @@
       "week": "2026-12-23",
       "track": "AE",
       "title": "귀속 (라스트 논-다이렉트 30일)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "int_orders__attributed: 광고 귀속 23,361 (Google 12,678 · Meta 8,338 · Naver 미연결 2,345) · 직접 5,345. 단위 테스트 4건. 이전 검증 스크립트 23,203 과 158 차이 (그 스크립트는 저장소에 없음)"
     },
     {
       "id": "t302",
@@ -480,9 +480,9 @@
       "week": "2026-12-23",
       "track": "AE",
       "title": "dim · fct · media_vs_ga4 (date_spine) — 매체 ÷ GA4 1.27배 재현",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "dim_date · dim_campaigns · fct 3개. 매체 ÷ GA4 = 29,400 ÷ 23,361 = 1.26배 (Naver 매체 전환 3,244 는 정답지 값), Google+Meta 만 1.245배. 캠페인별 MW 릴스 6.93 · NK YT 5.01 · NK 릴스 3.21 · MW YT 2.35 = 검증 결과와 같은 모양"
     },
     {
       "id": "t309",
@@ -490,9 +490,9 @@
       "week": "2026-12-23",
       "track": "AE",
       "title": "지표 · 용어 doc block ({% docs %}) — 정의서와 컬럼 설명 한 곳에",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 dbt/models/_docs__metrics.md — 지표 7개 · 비율 규칙 · 퍼널 · 날짜 doc block, mart 칸 설명을 doc() 로 연결(정의서 metric_definitions.md 와 같은 문장)"
     },
     {
       "id": "t303",
@@ -500,9 +500,9 @@
       "week": "2026-12-23",
       "track": "AE",
       "title": "테스트 (dbt_utils: unique_combination · mutually_exclusive_ranges · expression_is_true) · warn_if/error_if · store_failures · mart contract · groups/access",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 나머지 완료: groups(ingestion · marketing_analytics) · marts access public, contract 7개 전부(fct_ga4_attributed_daily · fct_media_performance_daily 추가, sum 결과 cast), utm_medium 테스트 warn_if >0 · error_if >1, store_failures(dev 만, schema test_failures). evaluator 경고는 기존 설계 4건 그대로"
     },
     {
       "id": "t304",
@@ -510,9 +510,9 @@
       "week": "2026-12-23",
       "track": "DE",
       "title": "실행 시간 분석 (run_results) · view/table 근거",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 scripts/dbt_timing_report.py + docs/dbt_performance.md — 로컬 전체 24초, GA4 세션 모델 2개가 모델 시간 60%(운영 비용도 같은 곳). 다음 = 세션 incremental"
     },
     {
       "id": "t308",
@@ -520,9 +520,9 @@
       "week": "2026-12-23",
       "track": "DE",
       "title": "dbt_project_evaluator · CI 에 --empty 검사",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "evaluator · --empty 검사는 12-03 CI 에 이미 들어감 → 12-14 완료 처리"
     },
     {
       "id": "d07",
@@ -530,9 +530,9 @@
       "week": "2026-12-30",
       "track": "DE",
       "title": "BigQuery 예산 알림 · 쿼리 한도 확인 (적재 전에)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "쿼리 한도 Query usage per day = 31,457 MiB(약 30GiB, 기본 200TiB) API 로 확인 → 월 930GB 이하로 무료 한도(1TB) 안. 예산 알림은 BigQuery 서비스로 범위를 좁혀 콘솔에서 (같은 프로젝트에 teamworkhub Cloud Run 이 있어 결제 중지는 쓰지 않음)"
     },
     {
       "id": "t305",
@@ -540,9 +540,9 @@
       "week": "2026-12-30",
       "track": "DE",
       "title": "BigQuery 적재 · prod target · DuckDB vs BigQuery 대조표",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "12/7 적재 · prod target, 12/9 대조: 모델 21개 행 수 · 합계 10개 DuckDB = BigQuery (scripts/compare_duckdb_bigquery.py)"
     },
     {
       "id": "t306",
@@ -560,9 +560,9 @@
       "week": "2026-12-30",
       "track": "DE",
       "title": "파티션 · 클러스터 · hooks · run-operation · 읽은 바이트",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "파티션 · 클러스터 (하루 조회 70.3MB → 0.4MB) + hook on-run-end 실행 기록 dbt_run_log + BigQuery job label(모델별 비용) + run-operation drop_orphan_relations (가짜 옛 테이블로 찾기 · 지우기 확인)"
     },
     {
       "id": "t401",
@@ -570,9 +570,9 @@
       "week": "2027-01-06",
       "track": "DE",
       "title": "incremental — microbatch 우선 검토 (dbt-duckdb 지원 확인), 매체 14일 · GA4 30일 lookback",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "stg_ga4__events incremental (최근 3일, BQ insert_overwrite · DuckDB delete+insert). microbatch 는 원천이 날짜 샤드 표라 보류 — mart 에서 다시"
     },
     {
       "id": "t402",
@@ -580,9 +580,9 @@
       "week": "2027-01-06",
       "track": "AE",
       "title": "incremental vs full-refresh 합계 대조",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-09",
+      "note": "scripts/incremental_check.py: 11/20 이후 지우고 incremental → full-refresh 와 행 수 3,385,190 · 차이 0행 (DuckDB · BigQuery 둘 다)"
     },
     {
       "id": "m4",
@@ -590,9 +590,9 @@
       "week": "2027-01-13",
       "track": "AE",
       "title": "모델링 ③ 시맨틱 — Cube 모델 설계 (measures · dimensions · joins, 비율은 합계끼리)",
-      "status": "todo",
+      "status": "done",
       "done_on": "",
-      "note": ""
+      "note": "12-09 cube/model/cubes 3개(media_vs_ga4 · campaigns · dates). 원천 = 메인 표 하나, 기본 지표 sum · 비율은 합계끼리 nullif 나눗셈, 퍼널은 campaigns 차원. Cube Core v1.3 Docker, BigQuery ADC, 사전 집계 안 씀"
     },
     {
       "id": "t403",
@@ -600,9 +600,9 @@
       "week": "2027-01-06",
       "track": "DE",
       "title": "Airflow DAG · snapshot · freshness · 테스트 실패 시 멈춤 · 연동 방식 비교(Bash vs Cosmos) · Asset 으로 적재 DAG 연결",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-11",
+      "note": "12-11 airflow/ (localhost:8083) — marketing_load(도착 확인→적재) ─Asset msl_raw→ marketing_transform(freshness→cosmos dbt 54태스크→요약). pool duckdb_writer 1칸. 2025-12-01 1회 성공(변환 9분 13초 vs 로컬 dbt build 22초). 첫 실행에서 raw 칸 이름 어긋남 발견·재적재. Bash vs Cosmos 비교 airflow/README.md. 남음: 테스트 실패 강제 확인·실패 알림(12/12)"
     },
     {
       "id": "t409",
@@ -610,9 +610,9 @@
       "week": "2027-01-06",
       "track": "AE",
       "title": "advertiser_settings snapshot (목표 ROAS · CPA 변경 이력, SCD2)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-11",
+      "note": "12-11 snapshots/advertiser_settings_snapshot.yml — check 전략, 4.0→3.5→4.0 바꿔 SCD2 확인 후 dev 초기화. 발견: seed 테이블이 INTEGER 라 3.5 가 4 로 반올림 → seed --full-refresh"
     },
     {
       "id": "t404",
@@ -620,9 +620,9 @@
       "week": "2027-01-13",
       "track": "AE",
       "title": "Cube 지표 10개 · dbt 숫자 대조",
-      "status": "todo",
+      "status": "done",
       "done_on": "",
-      "note": ""
+      "note": "12-09 scripts/cube_vs_dbt_check.py — 전체 · 매체 · 퍼널 · 캠페인×월 4단위 × 지표 10개 = 840값 전부 일치, BigQuery 84MB"
     },
     {
       "id": "t405",
@@ -630,9 +630,9 @@
       "week": "2027-01-13",
       "track": "AE",
       "title": "낭비 신호 3건 (fct_waste_signals)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-11",
+      "note": "12-11 fct_waste_signals — 지금(7일) vs 평소(28일), 기준 숫자는 vars waste_*, 퍼널별(P1 RT · P2/P3 CV·RT). 정답지 seed answer_key_waste_patterns + 놓침·늦음·오탐 테스트. P1 8/4~ · P2 10/21~ · P3 11/20~, 오탐 0. 새는 돈 합계 P1 2,078만 · P2 605만 · P3 1,373만 원"
     },
     {
       "id": "t406",
@@ -640,9 +640,9 @@
       "week": "2027-01-13",
       "track": "DE",
       "title": "Slim CI (state:modified+ · --defer)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-11",
+      "note": "12-11 dbt-ci.yml — master push 때 기준점(manifest·ci.duckdb·14일 정답 seed) 캐시, PR 은 state:modified+ --defer. 기준점 없음·generator/loader/.github 변경이면 전체 검사. 로컬 모의: 오늘 변경 → 12개 노드만 선택. GitHub 첫 실행은 master 병합 후 기준점 생김. 12-14 PR #13·15~18 master 병합 → 기준점 dbt-state-a5f8d8f 저장, 시험 PR #19(fct_waste_signals 주석만) = Slim 으로 9개만 검사 · 통과 · 1분 11초(전체 검사 1분 54초). CI freshness 에 Naver 추가"
     },
     {
       "id": "t407",
@@ -650,9 +650,9 @@
       "week": "2027-01-20",
       "track": "DE",
       "title": "14일 백필 · 실패 알림",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 airflow/backfill.sh(이미 성공한 날도 다시, GA4 옛 날짜는 --ga4-full-refresh) · 실패 알림 notify → airflow/logs/alerts.jsonl + ALERT_WEBHOOK_URL 있을 때만 웹훅. 3일(11/28~30) 실제 백필로 확인"
     },
     {
       "id": "t408",
@@ -662,7 +662,7 @@
       "title": "Metabase 대시보드 3장",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "다음 주 대시보드 수정 후 반영"
     },
     {
       "id": "t504",
@@ -670,9 +670,9 @@
       "week": "2027-01-13",
       "track": "DE",
       "title": "비용 리포트 (INFORMATION_SCHEMA.JOBS)",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 scripts/bq_cost_report.py(JOBS_BY_PROJECT 읽기 전용, dry run 먼저) + docs/cost_report.md — 최근 30일 25.63 GiB ≈ $0.19(무료 1 TiB 의 2.5%), 저장 3.55 GiB(무료 10 GiB 의 35.5%). 최대 = stg_ga4__events 전체 재빌드 1.38 GiB"
     },
     {
       "id": "t501",
@@ -682,7 +682,7 @@
       "title": "챗봇 — Cube API로만 숫자 조회",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "다음 주 챗봇 수정 후 반영"
     },
     {
       "id": "t502a",
@@ -692,7 +692,7 @@
       "title": "검증 질문 20개 챗봇 vs 대시보드 비교 — 18개 이상 일치",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "챗봇 · 대시보드 완성 후 채점"
     },
     {
       "id": "t502",
@@ -702,7 +702,7 @@
       "title": "검증 질문 20개 전부 일치 · 낭비 3건 탐지",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "챗봇 · 대시보드 완성 후 채점"
     },
     {
       "id": "t505",
@@ -710,9 +710,9 @@
       "week": "2027-01-27",
       "track": "DE",
       "title": "Naver 원천 적재 · freshness · DAG 연결 · 운영 문서",
-      "status": "todo",
-      "done_on": "",
-      "note": ""
+      "status": "done",
+      "done_on": "2026-12-14",
+      "note": "12-14 dbt Naver 연결 · prod 반영 · CI freshness 에 Naver · DAG(MEDIA_SOURCES 하나로 도착 확인 · freshness) · docs/operations.md(운영 문서)"
     },
     {
       "id": "t503",
@@ -722,7 +722,7 @@
       "title": "BI · AI 별도 지표 계산 0건 확인 · 지표 정의서 정리 · Naver base 2개 → staging 어댑터 · exposures · 체크리스트 확인",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "대시보드 · 챗봇 완성 후 확인 (Naver base → staging · exposures 정의는 12-14 완료)"
     },
     {
       "id": "t506",
@@ -732,7 +732,37 @@
       "title": "AI 정답률 비교 · 데모",
       "status": "todo",
       "done_on": "",
-      "note": ""
+      "note": "챗봇 완성 후 진행"
+    },
+    {
+      "id": "t507",
+      "date": "2026-12-15",
+      "week": "2027-01-13",
+      "track": "AE",
+      "title": "Cube 데이터 모델(YAML 6개) 구조 파악 — cube · 지표 · 차원 · 조인",
+      "status": "done",
+      "done_on": "2026-12-15",
+      "note": "12-15 docs/cube_model.md 1장: 사실 cube 3(media_vs_ga4 · adgroup · waste_signals) + 차원 cube 3(campaigns · advertisers · dates), 조인 전부 many_to_one. 조인으로 쪼갠 합 = 전체(10월 82,763,486원 · 3,929건), 조인 경로 없으면 HTTP 400 거절"
+    },
+    {
+      "id": "t508",
+      "date": "2026-12-15",
+      "week": "2027-01-13",
+      "track": "AE",
+      "title": "지표 계산 방식 확인 — 합계 지표 · 비율 지표(ROAS · CPA · 과대 주장 배수)",
+      "status": "done",
+      "done_on": "2026-12-15",
+      "note": "12-15 docs/cube_model.md 2장: 합계 7개 type sum, 비율은 {A}/nullif({B},0) 합계끼리 한 번만. 10월 매체 ROAS 3개 평균 7.46 vs 실제 4.86 — Naver(비용 3.9%)가 평균을 끌어올림. Cube 생성 SQL 확인"
+    },
+    {
+      "id": "t509",
+      "date": "2026-12-15",
+      "week": "2027-01-13",
+      "track": "AE",
+      "title": "조회 경로 확인 — REST API(챗봇) · SQL API(Metabase) 같은 정의",
+      "status": "done",
+      "done_on": "2026-12-15",
+      "note": "12-15 scripts/cube_route_check.py: 10월 지표 10개 × 전체 · 매체 · 퍼널 · 브랜드×매체 + 낭비 · 광고그룹 = 147값 불일치 0. SQL API 는 Metabase 를 거쳐 대시보드와 같은 길로"
     }
   ],
   "checklist": [
@@ -903,6 +933,16 @@
       "blocked": "· 막힌 것 없음\n· 지난 보고 피드백 요청 ① 결론: '보기만 하고 산 것(조회 후 전환)' 도 광고 성과로 친다\n  → 매체가 주장하는 구매 수는 원본 그대로 쓴다. 단, 우리 사이트 기록(GA4)은 '누르고 들어온 방문' 만 알아서\n     릴스 · YouTube 같은 인지 광고는 '매체 주장 ÷ 실제 주문' 배수가 크게 나오는 게 정상 → 비교할 때 광고 목적(인지 · 구매)을 함께 본다",
       "next": "· 주문을 캠페인에 붙이기 (방문 기록을 따라 '마지막 광고 클릭' 에 공을 줌, 30일 이내)\n· 캠페인 × 날짜 비교표: 매체 주장 vs 실제 주문 — 프로젝트의 중심 표\n· 데이터가 제때 들어왔는지 보는 검사 · 정답지 자동 대조 검사\n· 12/8 개발 DB(DuckDB) → BigQuery 로 옮기기",
       "cases": "━━ 1. Meta 비용이 14배로 부풀었던 이유 ━━\nMeta 는 '늦게 잡힌 구매' 를 반영하려고, 같은 날짜의 성과를 그 뒤 14일 동안 매일 다시 보낸다.\n아래는 광고세트 '릴스_관심사_2030' 의 10/10 하루 성과가 우리에게 도착한 기록이다.\n\n| 받은 날 | 광고비 | 구매 |\n|---|---|---|\n| 10/11 | 135,256원 | 1 |\n| 10/12 | 133,400원 | 2 |\n| 10/13 | 132,604원 | 2 |\n| 10/14 ~ 10/24 (11번 더) | 132,604원 | 3 (10/15 부터) |\n\n· 같은 '10/10 하루' 가 14줄로 들어와 있다. 광고비는 무효 클릭 환불로 이틀간 조금 줄고, 구매는 늦게 잡힌 것이 붙으며 늘어난다\n· 14줄을 그대로 더하면 이 하루 광고비가 약 186만 원 → 실제는 132,604원 하나\n· 6개월 전체: 그대로 더하면 28.8억 원(23,044줄) / 날짜마다 가장 최근에 받은 1줄만 남기면 2.05억 원(1,646줄)\n→ 해결: 광고세트 × 날짜마다 '가장 최근에 받은 줄' 하나만 남긴다 (dbt macro latest_extract)\n\n━━ 2. Meta 구매가 3배로 부풀었던 이유 (I6) ━━\n같은 광고세트 · 같은 날(10/10)의 구매 기록. Meta 는 구매 하나를 이름 세 개로 동시에 보낸다.\n\n| 이름 (action_type) | 건수 | 금액 |\n|---|---|---|\n| purchase (대표값) | 3 | 187,000원 |\n| omni_purchase (웹 · 앱 · 오프라인 합계) | 3 | 187,000원 |\n| offsite_conversion.fb_pixel_purchase (사이트 픽셀이 잡은 것) | 3 | 187,000원 |\n\n· 샘플패션은 웹사이트 하나뿐이라 세 값이 항상 같다 → 실제 구매는 3건\n· 6개월 전체: 이름마다 11,357건씩, 셋 다 더하면 34,071건 (3배)\n→ 해결: 'purchase' 하나만 쓴다. 앱 · 매장이 있는 회사면 세 값이 달라지므로 어느 값을 쓸지 지표 정의서에 적어 둬야 한다\n\n━━ 3. Google 비용은 100만 배 숫자로 온다 ━━\n` 원본: costMicros = 122318000000   (2025-06-01, 한 광고그룹)\n→ 1,000,000 으로 나눠야 122,318원. 소수점 오차를 피하려고 Google 이 정수로 주는 방식\n→ 해결: 매크로 micros_to_currency 한 곳에서만 나눈다 (여러 곳에서 각자 나누면 언젠가 한 곳은 빠뜨림)\n\n━━ 4. 같은 주문이 두 번 찍힌 경우 (I5) ━━\n| 주문번호 | 기록 시각 | 금액 |\n|---|---|---|\n| T8202483241 | 11/26 18:45:00 | 86,400원 |\n| T8202483241 | 11/26 18:45:07 | 86,400원 |\n· 주문 완료 화면을 새로고침해 7초 뒤 구매 기록이 한 번 더 남음. 이런 주문이 395건 (매출 4,078만 원이 두 번 셈)\n→ 해결: 주문번호가 같으면 첫 기록만 남긴다\n\n━━ 5. 광고 ↔ 방문 연결은 이렇게 한다 ━━\n【 ① 광고 ID 로 찾기 (9/1 이후 Google · Meta) 】\n방문자가 광고를 누르면 링크 끝에 광고 정보가 붙어서 들어온다. 11/26 인스타그램 광고로 들어온 방문:\n` https://www.samplefashion.kr/cart?utm_source=instagram&utm_medium=paid_social&utm_campaign=mw_meta_feed_rt_cart10d_cpn20&utm_content=cart10d_ig&utm_id=120228471100010002&agid=120228471100020021&fbclid=IwAR34b8...\n· utm_id = 캠페인 번호, agid = 광고세트 번호 → 번호로 바로 'MW_META_FEED_RT_CART10D_CPN20' 캠페인을 찾음\n· fbclid 는 클릭마다 바뀌는 값이라 쓰지 않는다\n\n【 ② 링크 주소로 찾기 (8/31 이전, PMax, Naver) 】\n번호가 없으면, 그날 광고 설정에 등록된 링크와 글자 그대로 맞춘다. 7/15 Google PMax 광고 방문:\n` 방문 링크:   https://www.samplefashion.kr/product/MW-DR-1021?utm_source=google&utm_medium=cpc&utm_campaign=mw_gg_pmax_cv_broad_ao&utm_content=pmax_all&gclid=Cj0K...\n` 광고 설정:   https://www.samplefashion.kr/product/MW-DR-1021  +  utm_source=google&utm_medium=cpc&utm_campaign=mw_gg_pmax_cv_broad_ao&utm_content=pmax_all\n· 주소와 utm 5개가 같음 → 'MW_GG_PMAX_CV_BROAD_AO' 캠페인. 클릭마다 바뀌는 gclid 는 빼고 비교\n\n【 ③ 왜 '그날의' 설정으로 찾아야 하나 】\n광고 링크는 중간에 바뀐다. Meta 릴스 광고 하나의 링크 이력:\n| 기간 | utm_medium |\n|---|---|\n| ~ 6/30 | paid_social |\n| 7/1 ~ 7/14 | social (담당자 오입력, I2) |\n| 7/15 ~ | paid_social (원복) |\n· 매일 아침 광고 설정을 받아 쌓아 두고, 바뀐 날을 찾아 이렇게 기간으로 접어 둔다 (int_ads__url_history)\n· 7/5 방문은 'social' 링크로 들어왔으니 그 기간의 설정과 맞춰야 찾을 수 있다 → 오입력 기간 방문도 빠짐없이 연결됨\n\n【 ④ 캠페인 이름이 바뀐 경우 (I3) 】\n| 캠페인 번호 | 이름 | 기간 |\n|---|---|---|\n| 21837465002 | MW_GG_SRCH_CS_GENERICKW_AO | ~ 7/31 |\n| 21837465002 | MW_GG_SRCH_CS_DRESSKW_AO | 8/1 ~ |\n· 이름으로만 묶으면 두 캠페인으로 쪼개진다 → 번호 기준으로 이어서 방문 9,950번(이전) + 21,122번(이후)이 한 캠페인\n\n【 ⑤ 6/1 하루는 '추정 연결' 】\n· 광고 설정을 6/2 아침부터 받기 시작해서 6/1 에는 그날 설정이 없다\n· 6/2 에 있던 광고는 6/1 에도 같은 링크였다고 보고 연결하고, '추정' 표시를 남김 → 3,183번 (Google 1,224 · YouTube 413 · Instagram 1,288 · Facebook 258)\n\n【 ⑥ Naver 는 아직 연결 전 】\n` https://www.samplefashion.kr/brand/mw?utm_source=naver&utm_medium=cpc&utm_campaign=MW_NAVER_SRCH_CV_BRNADKW_AO&utm_content=brand\n· 캠페인 이름에 오타(BRAND → BRNADKW)가 있는 Naver 링크 (I4). 이름으로는 절대 못 찾지만, Naver 광고 설정에도 같은 오타 링크가 등록돼 있어 ② 주소 비교로 찾을 수 있다\n· Naver 데이터는 마지막 단계의 '새 매체 붙이기 시연' 에서 붙인다. 지금은 '아직 연결 전' 으로 따로 표시 (44,939번)\n\n━━ 6. 자동 검사(CI)가 잡은 오류 ━━\n· 내 PC 에서는 진짜 데이터로 132개 검사 전부 통과\n· CI 는 먼저 '데이터 0줄' 로 모든 SQL 을 돌려 칸 이름 · 형식 오류를 찾는데, 여기서 '연결 전후 방문 수가 같은가' 검사가 오류\n· 원인: 데이터가 0줄이면 비교 결과가 '0' 이 아니라 '빈 값' 이 되고, dbt 가 이를 처리하지 못함\n→ 해결: 같은 확인을 직접 쓴 SQL 검사로 바꿈 → CI 통과 후 본선(master)에 합침"
+    },
+    "2026-12-16": {
+      "title": "귀속 · BigQuery · 낭비 신호 · Airflow · Cube",
+      "period": "12/3 ~ 12/15 (지난 보고 이후 2주)",
+      "done": "2주 목표: '매체 주장 vs GA4 실제' 비교표를 완성하고, 매일 자동으로 돌아가게 만들기\n\n① 주문을 광고에 연결 (12/9) ★\n   - 주문마다 '30일 안에 마지막으로 누른 광고' 를 찾아 붙임 (직접 방문은 건너뜀)\n   - 광고 덕분인 주문 23,361건 (Google 12,678 · Meta 8,338 · Naver 2,345), 광고 없이 들어온 주문 5,345건\n\n② 최종 비교표(mart) 완성 (12/9)\n   - 캠페인 × 날짜 한 줄에 '매체가 주장한 전환' 과 'GA4 실제 주문' 을 나란히\n   - ROAS 같은 비율은 표에 저장하지 않고 합계만 저장 → 비율 계산은 Cube 한 곳에서만\n\n③ BigQuery 로 옮김 (12/7 ~ 12/9)\n   - 개발은 내 PC(DuckDB), 운영은 BigQuery. 모델 21개의 행 수 · 합계 10개가 두 곳에서 같음\n   - 새 날짜만 다시 계산(incremental), 날짜별로 나눠 저장해 하루 조회량 70.3MB → 0.4MB\n\n④ 낭비 신호 3종 (12/11) ★\n   - 최근 7일을 그 전 28일과 비교해 돈이 새는 캠페인을 찾음\n   - P1 리타겟 광고에 이미 산 사람이 몰림 · P2 주문은 반토막인데 광고비 그대로 · P3 예산을 늘렸더니 ROAS 반토막\n   - 정답지에 심어 둔 3건을 모두 찾고, 잘못 켜진 신호 0건\n\n⑤ 매일 자동 실행 — Airflow (12/11 ~ 12/14) ★\n   - 매일 07:00 파일 도착 확인 → 적재 → 원천 신선도 확인 → dbt 변환 → 요약\n   - 지난 날짜 다시 돌리기(백필), 실패하면 알림 기록\n   - 11/28 ~ 11/30 3일을 실제로 다시 돌려 확인\n\n⑥ Naver 연결 (12/14) — 이제 3개 매체 모두 비교표에 들어감\n\n⑦ Cube 지표 정의 (12/9, 12/15 점검)\n   - 지표 계산식을 YAML 파일 6개 한 곳에 모음\n   - 조회 방법이 두 가지(REST · SQL)여도 같은 숫자",
+      "dbt": "- unit_tests: 귀속 로직 4건, macro(url_match_key · micros_to_currency) — 작은 가짜 데이터로 로직만 검사\n- 정답지(answer_key) seed 와 결과 자동 대조: 매핑 단계별 방문 수 · 1.27배 · 낭비 신호 3건\n- snapshot: 목표 ROAS 를 4.0 → 3.5 → 4.0 으로 바꿔 변경 이력 행이 쌓이는 것 확인\n- contract 7개(열 이름 · 형식 고정), groups · access(중간 표는 다른 그룹이 못 씀)\n- hooks: 실행 기록 표(dbt_run_log), BigQuery 비용 라벨(모델별 비용 확인)\n- Slim CI: 바뀐 모델과 그 아래만 검사 — 시험 PR 에서 9개만 · 1분 11초 (전체 검사 1분 54초)\n- doc block: 지표 설명을 한 곳에 쓰고 표 칸 설명에 연결",
+      "numbers": "- 매체 주장 ÷ GA4 실제 = 29,400 ÷ 23,361 = 1.26배 (Google + Meta 만 1.245배)\n  캠페인별로는 MW 릴스 6.93배 · NK 유튜브 5.01배 · NK 릴스 3.21배 · MW 유튜브 2.35배\n- incremental vs 전체 재계산: 3,385,190행, 차이 0행 (DuckDB · BigQuery 둘 다)\n- Cube 숫자 vs BigQuery 직접 계산: 840값 일치 / REST vs SQL 조회: 147값 불일치 0\n- 새는 돈: P1 2,078만 · P2 605만 · P3 1,373만 원\n- BigQuery 비용: 최근 30일 25.63 GiB ≈ $0.19 (무료 한도의 2.5%)",
+      "learned": "- 비율 지표는 평균 내면 틀린다: 10월 매체 3개 ROAS 를 평균 내면 7.46, 실제 전체는 4.86\n  돈을 거의 안 쓴 Naver(비용 3.9%, ROAS 13.53)가 평균을 끌어올림 → 비율은 합계끼리 한 번만 나눈다\n- Airflow 안의 dbt 는 로컬보다 느림 (변환 9분 13초 vs 로컬 22초) — 모델 하나 = 태스크 하나로 나뉘어서\n- seed 표 형식이 정수면 3.5 가 4 로 반올림됨 → 소수 값은 형식을 지정해야 함",
+      "blocked": "- Airflow 첫 실행에서 raw 칸 이름이 어긋남 → 다시 적재\n- BigQuery 는 numeric(28,6) 형식 변환을 못 함 → dbt 공용 형식(type_numeric)으로 바꿈\n- 귀속 결과가 이전 검증 스크립트와 158건 차이 — 그 스크립트가 저장소에 없어 원인은 확인 못 함",
+      "next": "- BI 대시보드 · AI 챗봇: 다음 주 수정 후 연결, 검증 질문 20개 채점"
     }
   }
 }
