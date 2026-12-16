@@ -60,13 +60,6 @@
     .lin{grid-template-columns:1fr 1fr}.gates{grid-template-columns:1fr 1fr}
   }
   @media (max-width:600px){main{padding:24px 16px 60px}.lin,.gates{grid-template-columns:1fr}.card{padding:18px 16px}}
-  .lock-card{max-width:440px;margin:24px auto;text-align:center;padding:36px 28px 28px}
-  .lock-ic{font-size:28px}
-  .lock-card h2{font-size:18px;margin:8px 0 4px}
-  #lock-form{display:flex;gap:8px;justify-content:center}
-  #lock-pw{width:170px;font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);text-align:center;letter-spacing:.2em}
-  #lock-pw::placeholder{letter-spacing:0}
-  #lock-msg{min-height:20px;margin-top:10px;font-size:13px;color:var(--crit)}
 </style>
 </head>
 <body>
@@ -79,38 +72,238 @@
     <div class="tools"><button class="btn" id="theme"></button></div>
   </div>
 
-  <div id="locked" class="card lock-card">
-  <div class="lock-ic">🔒</div>
-  <h2>파이프라인 설계는 비공개입니다</h2>
-  <div class="sub">프로젝트 소개 3 ~ 6장과 같은 비밀번호</div>
-  <form id="lock-form" autocomplete="off">
-    <input id="lock-pw" type="password" inputmode="numeric" placeholder="비밀번호" aria-label="비밀번호">
-    <button type="submit" class="btn">열기</button>
-  </form>
-  <div id="lock-msg" role="status"></div>
-</div>
-<script id="lock-data" type="application/json">{"salt":"fcHMTqc2xXwDsjojA7IeCg==","iv":"V2adyP8FBeNQYTYr","ct":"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","iter":250000}</script>
-<script>
-(() => {
-  const P = JSON.parse(document.getElementById('lock-data').textContent);
-  const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function open(pw) {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: u8(P.salt), iterations: P.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(P.iv) }, key, u8(P.ct));
-    document.getElementById('locked').outerHTML = new TextDecoder().decode(pt);
-    sessionStorage.setItem('msl-pw', pw);
-  }
-  const msg = document.getElementById('lock-msg');
-  document.getElementById('lock-form').onsubmit = async e => {
-    e.preventDefault(); msg.textContent = '확인 중…';
-    try { await open(document.getElementById('lock-pw').value); }
-    catch { msg.textContent = '비밀번호가 맞지 않아요'; }
-  };
-  let saved = null; try { saved = sessionStorage.getItem('msl-pw'); } catch {}
-  if (saved) open(saved).catch(() => { try { sessionStorage.removeItem('msl-pw'); } catch {} });
-})();
-</script>
+  <!-- LOCK-BODY START -->
+  <div class="card"><h2>한눈에 보기 — 다섯 단계</h2><div class="sub">각 단계는 바로 앞 단계의 <b>모양</b>만 안다</div>
+    <div class="flow">
+      <div class="stage"><span class="arrow">▶</span><div class="no">① 수집</div><h3>원천 파일</h3><div class="what">실제 매체 API 응답과 같은 모양의 파일</div>
+        <ul><li><span class="s ok">✓ 있음</span>생성기 (183일 · 3매체 · GA4)</li><li><span class="s plan">○ 범위 밖</span>실제 API 수집기</li></ul></div>
+      <div class="stage"><span class="arrow">▶</span><div class="no">② 적재</div><h3>raw 테이블</h3><div class="what">파일을 문자열 그대로 + 적재 정보 3칸</div>
+        <ul><li><span class="s ok">✓ 있음</span><code>load_duckdb.py</code> (개발)</li><li><span class="s ok">✓ 있음</span><code>load_bigquery.py</code> (운영)</li></ul></div>
+      <div class="stage"><span class="arrow">▶</span><div class="no">③ 변환</div><h3>dbt</h3><div class="what">staging → intermediate → marts, 테스트 포함</div>
+        <ul><li><span class="s ok">✓ 설계</span>모델별 grain · 키</li><li><span class="s ok">✓ 11/28</span>매체 staging 8개 · 통합 표 (contract)</li><li><span class="s ok">✓ 11/30</span>GA4 staging · CI</li><li><span class="s ok">✓ 12/1</span>GA4 세션 · 주문 · 매핑 규칙 결정</li><li><span class="s ok">✓ 12/2</span>이름 · URL 이력 → 세션 매핑 (Google · Meta 100%)</li><li><span class="s ok">✓ 12/3</span>정답지 대조 · 원천 신선도 · macro 테스트</li><li><span class="s ok">✓ 12/9</span>주문 귀속 · mart · BigQuery 전환</li><li><span class="s ok">✓ 12/11</span>낭비 신호 · snapshot · Airflow</li></ul></div>
+      <div class="stage"><span class="arrow">▶</span><div class="no">④ 의미 계층</div><h3>Cube</h3><div class="what">지표 10개 · 차원 · join 정의, 비율은 여기서만</div>
+        <ul><li><span class="s ok">✓ 12/9</span>Cube 모델 (YAML 6개)</li><li><span class="s ok">✓ 12/15</span>지표 · 조인 · 조회 경로 점검</li></ul></div>
+      <div class="stage"><div class="no">⑤ 사용</div><h3>BI · 챗봇</h3><div class="what">같은 정의를 거쳐 같은 숫자</div>
+        <ul><li><span class="s plan">○ 예정</span>Metabase (SQL API)</li><li><span class="s plan">○ 예정</span>AI 챗봇 (REST API)</li></ul></div>
+    </div>
+    <div class="orch">Airflow DAG 2개가 매일 실행 — <code>marketing_load</code>(①~②, 07:00) 가 끝나면 신호로 <code>marketing_transform</code>(③) 시작 (로컬 docker compose)</div>
+    <div class="legend2"><span><b class="s ok">✓</b> 만들었음</span><span><b class="s go">◐</b> 다음 작업</span><span><b class="s plan">○</b> 예정</span></div>
+  </div>
+
+  <div class="grid2 row">
+    <div class="card"><h2>개발은 DuckDB, 운영은 BigQuery</h2><div class="sub">충분히 개발 · 테스트한 뒤 BigQuery로 옮긴다</div>
+      <div class="scroll"><table class="tbl2">
+        <tr><th></th><th>dev (지금 ~ 전환 날)</th><th>prod (전환 날부터)</th></tr>
+        <tr><td>웨어하우스</td><td>DuckDB 파일 1개</td><td>BigQuery (무료 한도)</td></tr>
+        <tr><td>적재</td><td><code>load_duckdb.py</code></td><td><code>load_bigquery.py</code></td></tr>
+        <tr><td>저장 방식</td><td>전부 table</td><td>일별 팩트만 파티션 + incremental</td></tr>
+        <tr><td>데이터</td><td>CI 표본 2주 · 로컬 183일</td><td>183일 전체</td></tr>
+      </table></div>
+      <p class="note"><b>DuckDB에도 BigQuery와 똑같은 raw 테이블을 먼저 만든다.</b> 그래야 전환 날 staging 을 다시 고치지 않는다. DB마다 다른 SQL(UNNEST · JSON · 날짜 함수)은 매크로 하나에 가둔다.</p>
+    </div>
+    <div class="card"><h2>하루 실행 단위 = 그날 도착한 폴더</h2><div class="sub">183일치를 한 번에 만들어 두었지만, 매일 아침 받은 것만 처리하듯 돈다</div>
+      <div class="scroll"><table class="tbl2">
+        <tr><th>D일 아침에</th><th>들어오는 것</th><th>처리</th></tr>
+        <tr><td>매체 성과</td><td>D-14 ~ D-1 (다시 받음)</td><td>덧붙이고, staging 이 최신 수신본만 남김</td></tr>
+        <tr><td>설정 스냅샷</td><td>캠페인 · 광고그룹 · 소재</td><td>이력을 전부 남김 (이름 · URL 이력 재료)</td></tr>
+        <tr><td>예산 변경</td><td>변경 로그</td><td>덧붙임</td></tr>
+        <tr><td>GA4</td><td>D-3 ~ D-1 이벤트</td><td>3일치 다시 올림 (GA4 가 72시간 동안 고침)</td></tr>
+      </table></div>
+      <p class="note">같은 날을 다시 돌려도 결과가 같다(멱등). 그래서 Airflow 백필 2025-06-02 ~ 12-01 이 실제 운영과 똑같이 돈다.</p>
+    </div>
+  </div>
+
+  <div class="card"><h2>dbt 층별 흐름</h2><div class="sub">원천 1:1 정리 → 합치기 · 이력 · 매핑 · 귀속 → 캠페인 × 날짜 스타 스키마 → 사용처</div>
+    <div class="lin">
+      <div class="col"><h4>STAGING · 원천 정리</h4>
+        <div class="m">stg_google_ads__ad_group_daily<small>micros ÷ 100만</small></div>
+        <div class="m">stg_google_ads__asset_group_daily<small>PMax</small></div>
+        <div class="m">stg_meta__adset_insights_daily<small>actions 중 purchase 만</small></div>
+        <div class="m">stg_*__campaigns · stg_*__ads<small>일별 설정 스냅샷</small></div>
+        <div class="m">stg_change_history__budget_changes</div>
+        <div class="m">stg_ga4__events<small>중첩 펼치기 · KST</small></div></div>
+      <div class="col"><h4>INTERMEDIATE · 합치기 · 매핑</h4>
+        <div class="m">int_ad_performance__unioned<small>통합 스키마 · contract</small></div>
+        <div class="m">int_campaigns__name_history<small>이름 변경 이력</small></div>
+        <div class="m">int_ads__url_history<small>랜딩 URL 이력</small></div>
+        <div class="m">int_ga4__sessions · int_ga4__orders<small>주문 중복 제거</small></div>
+        <div class="m star">int_ga4__sessions_mapped<small>id → url → name → unmapped</small></div>
+        <div class="m">int_orders__attributed<small>라스트 논-다이렉트 30일</small></div></div>
+      <div class="col"><h4>MARTS · 스타 스키마</h4>
+        <div class="m">dim_campaigns · dim_date</div>
+        <div class="m">fct_media_performance_daily<small>매체가 주장한 성과</small></div>
+        <div class="m">fct_ga4_attributed_daily<small>GA4 실제 주문</small></div>
+        <div class="m star">fct_media_vs_ga4_daily<small>매체 vs GA4 비교 ★</small></div>
+        <div class="m">fct_waste_signals<small>낭비 신호</small></div></div>
+      <div class="col"><h4>EXPOSURES · 사용처</h4>
+        <div class="m">Cube (지표 10개)</div>
+        <div class="m">Metabase 대시보드</div>
+        <div class="m">AI 챗봇</div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h2>staging 은 "번역", 합치기는 intermediate</h2>
+        <div class="sub" style="margin-bottom:10px">표는 매체별로 따로 두고 이름 · 타입 · 단위만 공통 규칙으로 맞춘다</div>
+        <div class="scroll"><table class="tbl2">
+          <tr><th>층</th><th>이름 통일</th><th>한 표로</th></tr>
+          <tr><td>raw</td><td>✗ <code>clicks</code> · <code>click_user</code> 제각각</td><td>✗ 매체별</td></tr>
+          <tr><td>staging</td><td>✓ 모두 <code>clicks</code></td><td>✗ 매체별</td></tr>
+          <tr><td>intermediate</td><td>이미 통일</td><td>✓ <code>union all</code></td></tr>
+        </table></div>
+      </div>
+      <div>
+        <h2>단위 맞추기 — staging 에서 딱 한 번</h2>
+        <div class="sub" style="margin-bottom:10px">지나고 나면 세 매체 모두 <code>cost</code> = 원 · VAT 제외 · 숫자</div>
+        <div class="scroll"><table class="tbl2">
+          <tr><th>매체</th><th>원본</th><th>staging 에서</th></tr>
+          <tr><td>Google</td><td><code>costMicros</code></td><td><code>{{ micros_to_currency() }}</code> ÷ 100만</td></tr>
+          <tr><td>Meta</td><td><code>spend</code> 문자열</td><td>숫자로만</td></tr>
+          <tr><td>Naver</td><td><code>cost</code> VAT 포함</td><td>÷ 1.1 (macro 후보)</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <p class="note">단위 변환은 <b>macro 로 뺀다</b> (2026-11-26 결정). Google 모델이 둘이라 같은 변환을 두 번 쓰게 되고, 규칙을 한 곳에 모으기 위해서다. intermediate · mart 에서는 다시 나누거나 곱하지 않는다.</p>
+    <p class="note">비율(ROAS · CPA · 과대 주장 배수)은 mart 에 저장하지 않는다. Cube 에서 합계끼리 한 번만 나눈다 — 그래야 어떤 단위로 묶어도 숫자가 맞는다.</p>
+  </div>
+
+  <div class="card"><h2>작업 기록 — dbt 시작 (11/27 ~ 12/3)</h2><div class="sub">개발 DB 연결부터 매체 3개 → 통합 표 1개, GA4 정제 · 세션 · 주문, 자동 검사(CI), 광고 ↔ 방문 매핑, 정답지 자동 대조까지. 매일 원천 숫자와 직접 대조</div>
+    <div class="scroll"><table class="tbl2">
+      <tr><th>날짜</th><th>만든 것</th><th>왜 · 확인한 것</th></tr>
+      <tr><td>11/27</td><td><b>dbt 프로젝트 시작</b> — 개발 DB 연결, 폴더별 저장 방식(staging = view · 아래 = table) · tags, 패키지(<code>dbt_utils</code> · <code>dbt_project_evaluator</code>)</td><td>dbt-duckdb 도 microbatch 지원 확인 → dev 에서도 microbatch</td></tr>
+      <tr><td>11/27</td><td><b>성과 staging 3개</b> — Google 광고그룹 · Google PMax · Meta 광고세트</td><td>같은 날짜가 매일 다시 내려온다 → <b>최신 수신본 1줄</b>만. 안 고르면 Meta 비용 <b>14배</b> (28.8억 vs 2.05억)</td></tr>
+      <tr><td>11/27</td><td><b>Meta 전환 = purchase 하나만</b> (I6)</td><td>같은 값이 세 종류로 와서 다 더하면 3배. 11,357건 = 원천 일치</td></tr>
+      <tr><td>11/27</td><td><b>macro</b> — 비용 단위(÷100만), 배열 값 꺼내기, 개발용 기간 줄이기</td><td>배열 문법이 DuckDB · BigQuery 가 달라 <b>DB 별로 자동 선택</b>(<code>adapter.dispatch</code>) → 전환 날 staging 안 고침</td></tr>
+      <tr><td>11/27</td><td><b>지표 10개 정의서 초안</b> — 기본 7개 + 비율 3개(GA4 ROAS · CPA · 과대 주장 배수)</td><td>비율은 저장하지 않고 Cube 에서 합계끼리 한 번만</td></tr>
+      <tr><td>11/28</td><td><b>캠페인 · 소재 staging 5개</b> — 날짜별 기록을 전부 남김</td><td>이름 변경(I3) · URL 변경을 찾는 이력 모델(12/2)의 재료. 소재 19개가 URL 2~3번 바뀜</td></tr>
+      <tr><td>11/28</td><td><b>통합 표</b> <code>int_ad_performance__unioned</code> — 매체 3줄 → 1개, <b>contract</b> 로 열 · 타입 고정</td><td>3,476행 · 비용 485,988,031원 = staging 합. 타입을 일부러 틀리면 만들기 전에 멈춤 확인</td></tr>
+      <tr><td>11/28</td><td><b>seeds</b> — 계정 → 광고주, 캠페인 이름 코드표 · <b>macro</b> 최신 수신본 고르기 한 곳으로</td><td>원천에 없는 "사람이 정한 규칙"은 seed 로. ID 는 문자열로 고정(16자리 끝자리 보호)</td></tr>
+      <tr><td>11/30</td><td><b>GA4 정제</b> <code>stg_ga4__events</code> — 이벤트 1건 = 1행, 파라미터를 열로 펼침, <b>KST 시각 · 날짜</b>, 세션 키</td><td>3,385,190행 · 매출 30.15억 = 원천 일치. 주문 28,706건 (정답지 28,708 — 마지막 날 자정 넘은 2건은 생성 범위 밖). 중복 purchase 395건은 다음 단계에서 제거</td></tr>
+      <tr><td>11/30</td><td><b>DB별 macro 한 폴더로</b> — 배열 값 · 배열 첫 값 · GA4 파라미터 · UTC → KST, 4개</td><td>12/8 BigQuery 전환 날 고칠 곳 = 이 폴더뿐. DuckDB 쪽만 배열 함수로 바꿔 <b>90배 빠름</b> (5분 30초 → 30초 안쪽), 모델은 그대로</td></tr>
+      <tr><td>11/30</td><td><b>CI</b> — PR 마다 빈 컴퓨터에서 샘플 14일 생성 → SQL 만 검사(<code>--empty</code>) → 모델 · 테스트 → 구조 규칙</td><td>깨진 SQL · 실패한 테스트는 PR 화면에 빨간 표시 (무료 비공개 저장소라 병합 차단은 못 걸어, 초록 확인 후 병합). 로컬과 같은 버전 고정</td></tr>
+      <tr><td>12/1</td><td><b>GA4 세션</b> <code>int_ga4__sessions</code> — 세션 1개 = 1행, 첫 페이지 주소(랜딩 URL)에서 utm · 캠페인 ID · 광고그룹 ID 를 꺼내고, 광고 소재 주소와 맞출 <b>비교 키</b>를 만듦</td><td>세션 1,136,860개. 광고 세션 · ID 있는 세션 · URL 오타(I4) 세션 수가 정답지와 일치 (차이 3건 = 같은 초에 열린 세션 3건, 원인 확인)</td></tr>
+      <tr><td>12/1</td><td><b>GA4 주문</b> <code>int_ga4__orders</code> — 새로고침으로 두 번 찍힌 구매 395건을 하나로 (I5), 30일 안 재구매 여부</td><td>주문 28,706건 · 매출 29.75억 (중복 매출 4,078만 원 제외). 395건 모두 같은 세션 · 같은 금액 · 2~15초 간격 확인</td></tr>
+      <tr><td>12/1</td><td><b>매핑 규칙 3개 결정</b> — 주소 비교 시 대소문자 그대로 · 첫 수집일 이전 하루 처리 · 같은 주소 소재는 광고그룹까지만</td><td>미리 맞춰 보니 ID 없는 Google · Meta 세션 317,932건이 그날 소재 주소와 연결 = 정답지 일치. 규칙 검사(단위 테스트) 2개 추가, 다시 적재해도 원천 그대로(멱등) 확인</td></tr>
+      <tr><td>12/2</td><td><b>주소 · 이름 이력</b> <code>int_ads__url_history</code> · <code>int_campaigns__name_history</code> — 매일 아침 받은 광고 설정에서 주소 · 이름이 바뀐 날을 찾아 "유효 기간" 으로 접음</td><td>소재 20개 → 이력 26줄 (주소가 바뀐 버전 6개). 8/1 이름이 바뀐 캠페인(I3)이 한 캠페인의 두 기간으로 남음. 기간 겹침 0 (테스트)</td></tr>
+      <tr><td>12/2</td><td><b>광고 ↔ 방문 매핑</b> <code>int_ga4__sessions_mapped</code> — 광고 ID → 주소 → 캠페인 이름 → 못 찾음 순서, 어느 단계로 찾았는지 기록</td><td>Google · Meta 광고 방문 653,090건 <b>100% 연결</b> (ID 331,975 · 주소 321,115, 그중 6/1 추정 3,183) = 정답지 일치. 못 찾음 0. Naver 44,939건은 "매체 미연결" 로 따로 표시 (11주차 연결)</td></tr>
+      <tr><td>12/2</td><td><b>매핑 검사</b> — 단계 우선순위 단위 테스트(가짜 방문 8개), 못 찾음 비율(1% 경고 · 5% 실패), ID ↔ 주소 일치, 매핑 전후 방문 수 같음</td><td>CI 가 처음으로 실제 문제를 잡음: 0행 검사(<code>--empty</code>)에서 방문 수 비교 테스트 오류 → 테스트 교체 후 통과. PR 6개 master 병합</td></tr>
+      <tr><td>12/3</td><td><b>정답지 대조 테스트</b> — 가상 데이터를 만들 때 적어 둔 정답(몇 건을 만들었나)을 seed <code>answer_key_totals</code> 로 바꿔, dbt 결과와 10개 항목을 매일 숫자로 맞춤</td><td>매핑 단계별 방문 · I4 오타 방문 · GA4 이벤트 · 주문 · 매체 리포트 전환 10개 모두 일치 (오차 1~2건 = 같은 사람 · 같은 초 방문이 GA4 에서 합쳐진 3건 · 11/30 자정 넘긴 주문). 정답 하나를 일부러 틀리면 실패하는 것도 확인</td></tr>
+      <tr><td>12/3</td><td><b>원천 신선도 · 원천 품질</b> — 매체는 마지막 적재 시각 26시간 경고 · 50시간 오류, GA4 는 마지막 이벤트 48 · 72시간. 원천 키 칸 비었는지 검사</td><td>로컬 데이터는 11/26 적재 뒤 그대로라 전부 "오래됨" 으로 정확히 잡힘. CI 는 방금 적재해 통과. 프로젝트 규칙 검사 경고 0 (신선도 없는 원천 경고 해소)</td></tr>
+      <tr><td>12/3</td><td><b>macro 단위 테스트</b> — URL 비교 키 8가지 · Google 비용 단위 변환 4가지를 입력 · 기대값으로 직접 확인</td><td>테스트가 실제 문제를 잡음: DuckDB 에서 비용 나누기 결과가 실수(DOUBLE)로 바뀌어 큰 값 끝자리가 틀어짐 → 정확한 decimal 계산으로 수정</td></tr>
+    </table></div>
+    <p class="note"><b>네 번째 매체가 붙으면?</b> 새 staging 파일만 만들고, 기존 파일은 <b>2곳</b>(통합 표 목록 1줄 · 계정 seed 1줄)만 고친다. mart · Cube 는 0곳. 테스트는 매일 전부 통과 (12/3 기준 모델 · 테스트 143개, 경고 1개 = 7월 utm_medium 오입력 I2 를 일부러 잡는 것).</p>
+  </div>
+
+  <div class="card"><h2>dbt 실무 방식으로 다시 점검 — 11/26 반영</h2><div class="sub">설계를 dbt 실무 기준으로 검토해 9가지를 반영. 체크리스트 2-3 · 12 추가, 작업 5개 추가</div>
+    <div class="scroll"><table class="tbl2">
+      <tr><th>#</th><th>반영</th><th>왜</th></tr>
+      <tr><td>1</td><td><b>정답지 대조 테스트</b> — 생성기 정답지(answer_key)를 seed 로, dbt 결과 = 정답지</td><td>가상 데이터라 가능한 강점. 매핑 단계별 세션 수 · 1.27배 · P1~P3 를 테스트로 증명</td></tr>
+      <tr><td>2</td><td><b>Naver = base 2개 → staging</b></td><td>성과 · 전환 파일이 둘. staging 은 join 안 한다는 원칙을 dbt base 패턴으로</td></tr>
+      <tr><td>3</td><td><b>테스트는 <code>dbt_utils</code></b> — 기간 겹침 <code>mutually_exclusive_ranges</code>, 복합키, <code>date_spine</code>, <code>expression_is_true</code>, 임계값 <code>warn_if</code> / <code>error_if</code></td><td>직접 짜려던 singular 테스트를 검증된 패키지로</td></tr>
+      <tr><td>4</td><td><b>materialization · tags 는 <code>dbt_project.yml</code> 폴더 단위</b></td><td>모델마다 config 를 적지 않음. Airflow · CI 선택 실행</td></tr>
+      <tr><td>5</td><td><b>unit_tests</b> — URL 파싱 · 매핑 우선순위(I3 · I4) · 귀속 · macro</td><td>가장 틀리기 쉬운 로직을 가짜 입력으로 고정</td></tr>
+      <tr><td>6</td><td><b>incremental 은 microbatch 우선</b></td><td>날짜 단위 처리 · lookback · 백필이 설정만으로. "하루 실행 단위"와 일치 (dbt-duckdb 지원은 설치 때 확인)</td></tr>
+      <tr><td>7</td><td><b>snapshot 은 목표값</b> (<code>advertiser_settings</code>)</td><td>매체 설정은 raw 일별 스냅샷으로 충분. 목표 ROAS · CPA 변경 이력이 실무형 SCD2</td></tr>
+      <tr><td>8</td><td><b>지표 · 용어 = doc block</b></td><td>용어집 · 지표 정의를 한 번만 쓰고 컬럼 설명에서 재사용</td></tr>
+      <tr><td>9</td><td><b><code>dbt_project_evaluator</code></b> + CI <code>--empty</code></td><td>구조 실수(mart 가 원천 직접 참조 · 테스트 없는 모델) 자동 검사</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card"><h2>품질 관문 — 틀린 숫자가 나가기 전에 멈춘다</h2><div class="sub">관문마다 실패했을 때의 동작을 정해 둔다</div>
+    <div class="gates">
+      <div class="gate"><b>G1</b><div class="n">도착</div><p>그날 폴더 · GA4 테이블이 있나</p><div class="f">실패 → 알림, 뒤 단계 안 돎</div></div>
+      <div class="gate"><b>G2</b><div class="n">신선도</div><p><code>source freshness</code> 매체 원천</p><div class="f">26h 경고 · 50h 오류</div></div>
+      <div class="gate"><b>G3</b><div class="n">원천 품질</div><p>빠진 날짜 · 중복 적재 · 키 NULL</p><div class="f">오류 → 멈춤</div></div>
+      <div class="gate"><b>G4</b><div class="n">변환</div><p>unique · 관계 · contract · 합계 일치 · 정답지 대조</p><div class="f">오류 → 아래 모델 건너뜀</div></div>
+      <div class="gate"><b>G5</b><div class="n">업무 경고</div><p>unmapped &gt; 1% · 설정 변경(I1) · utm 이상(I2)</p><div class="f">경고 → 진행 + 실패 행 저장</div></div>
+      <div class="gate"><b>G6</b><div class="n">대조</div><p>dbt 합계 = Cube 응답</p><div class="f">다르면 알림</div></div>
+    </div>
+  </div>
+
+  <div class="grid2 row">
+    <div class="card"><h2>Airflow DAG 2개 — 적재가 끝나면 신호로 변환 시작</h2><div class="sub">로컬 docker compose · <code>localhost:8083</code> · catchup 끔, 지난 날짜는 <code>airflow/backfill.sh</code> · DuckDB 쓰기는 pool <code>duckdb_writer</code> 1칸</div>
+      <div class="dag">
+        <div class="t"><code>marketing_load</code><span>매일 07:00 KST · 재시도 1번</span></div><div class="dn">↓</div>
+        <div class="t"><code>wait_files</code><span>G1 · 매체 3 + GA4 전날 · 1분마다, 1시간 안에 안 오면 실패</span></div><div class="dn">↓</div>
+        <div class="t"><code>load_raw</code><span>그날 행만 지우고 다시 넣기 → Asset <code>msl_raw</code> 신호</span></div><div class="dn">↓ Asset 신호</div>
+        <div class="t"><code>marketing_transform</code><span>시간표 없음 · <code>msl_raw</code> 갱신 때 실행 · 재시도 0</span></div><div class="dn">↓</div>
+        <div class="t"><code>source_freshness</code><span>G2 · 매체 원천만</span></div><div class="dn">↓</div>
+        <div class="t"><code>ga4_full_refresh</code><span>평소 건너뜀 · 백필 뒤 수동 실행 때만</span></div><div class="dn">↓</div>
+        <div class="t group"><code>dbt</code><span>cosmos: 모델 1개 = 태스크 1개 · 64개(모델 26 · 테스트 32 · seed 5 · snapshot 1) · G3~G5</span></div><div class="dn">↓</div>
+        <div class="t"><code>summary</code><span>성공 기록</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">실패하면 <code>notify</code> 가 <code>airflow/logs/alerts.jsonl</code> 에 한 줄 기록 (웹훅은 설정 시). 12/14 백필 11/28~11/30: 적재 3/3 · 변환 3/3 성공.</p>
+    </div>
+    <div class="card"><h2>incremental — 얼마나 거슬러 다시 계산하나</h2><div class="sub">처음엔 전부 table, 숫자가 맞은 뒤 <b>microbatch</b> 로 바꾸고 full-refresh 결과와 대조</div>
+      <div class="scroll"><table class="tbl2">
+        <tr><th>모델</th><th>다시 계산</th><th>이유</th></tr>
+        <tr><td>GA4 이벤트</td><td>3일</td><td>GA4 일일 내보내기가 최대 72시간 늦게 갱신</td></tr>
+        <tr><td>매체 성과</td><td>14일</td><td>매체가 최근 14일 성과를 다시 보냄 (늦은 전환 · 무효 클릭)</td></tr>
+        <tr><td>GA4 귀속 · 비교</td><td>30일</td><td>귀속 기간 30일 — 오늘 주문이 30일 전 날짜를 바꿈</td></tr>
+      </table></div>
+      <h2 style="margin-top:22px">개발 흐름</h2>
+      <p class="note" style="margin-top:8px">회차 브랜치 → PR → GitHub Actions 가 <code>--empty</code> 검사 → DuckDB + 표본 2주로 <code>dbt build</code> → <code>dbt_project_evaluator</code> → 리뷰 → 병합. 나중에 Slim CI(<code>state:modified+</code> · <code>--defer</code>). 운영 반영은 수동.</p>
+    </div>
+  </div>
+
+  <div class="card"><h2>Cube 시맨틱 레이어 — 지표 정의는 YAML 한 곳 (12/15 점검)</h2><div class="sub">dbt mart 를 그대로 읽고, 계산식만 YAML 에 둔다. 대시보드 · 챗봇은 지표 <b>이름</b>만 보내고 Cube 가 SQL 을 대신 만든다 · 자세히: <code>docs/cube_model.md</code></div>
+    <div class="lin">
+      <div class="col"><h4>dbt MART · BigQuery</h4>
+        <div class="m star">fct_media_vs_ga4_daily<small>캠페인 × 날짜</small></div>
+        <div class="m">fct_media_vs_ga4_adgroup_daily<small>광고그룹 × 날짜</small></div>
+        <div class="m">fct_waste_signals<small>캠페인 × 날짜 × 신호</small></div>
+        <div class="m">dim_campaigns · advertiser_settings · dim_date</div></div>
+      <div class="col"><h4>CUBE · YAML 6개</h4>
+        <div class="m star">media_vs_ga4<small>지표 20 · 핵심 10개</small></div>
+        <div class="m">media_vs_ga4_adgroup<small>지표 8</small></div>
+        <div class="m">waste_signals<small>지표 5 · 새는 돈</small></div>
+        <div class="m">campaigns · advertisers · dates<small>차원만 (매체 · 브랜드 · 퍼널 · 목표)</small></div></div>
+      <div class="col"><h4>조회 경로 2개</h4>
+        <div class="m">REST API :4000<small>JSON — 지표 · 차원 이름</small></div>
+        <div class="m">SQL API :15432<small>SELECT MEASURE(ga4_roas) …</small></div></div>
+      <div class="col"><h4>사용처</h4>
+        <div class="m">AI 챗봇<small>○ 예정 · REST API 로 연결</small></div>
+        <div class="m">Metabase 대시보드<small>○ 예정 · SQL API 로만 연결</small></div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h2>계산 방식 — 두 종류뿐</h2>
+        <div class="scroll"><table class="tbl2">
+          <tr><th>종류</th><th>지표</th><th>YAML</th></tr>
+          <tr><td>합계</td><td>비용 · 노출 · 클릭 · 매체 전환 · 매체 전환 매출 · GA4 주문 · GA4 매출</td><td><code>type: sum</code></td></tr>
+          <tr><td>비율</td><td>GA4 ROAS = Σ매출 ÷ Σ비용<br>GA4 CPA = Σ비용 ÷ Σ주문<br>과대 주장 배수 = Σ매체 전환 ÷ ΣGA4 주문</td><td><code>{A} / nullif({B}, 0)</code><br>합계끼리 한 번만</td></tr>
+        </table></div>
+        <p class="note" style="margin-top:8px">왜 합계끼리? 10월 매체별 ROAS(Google 4.98 · Meta 3.87 · Naver 13.53)를 평균 내면 <b>7.46</b>, 실제 전체 ROAS 는 401,907,400 ÷ 82,763,486 = <b>4.86</b>. 돈을 거의 안 쓴 Naver(3.9%)가 평균을 끌어올린다.</p>
+      </div>
+      <div>
+        <h2>점검 결과 (12/15 · <code>scripts/cube_route_check.py</code>)</h2>
+        <div class="scroll"><table class="tbl2">
+          <tr><th>확인</th><th>결과</th></tr>
+          <tr><td>구조</td><td>cube 6개, 조인 전부 many_to_one (사실 → 캠페인 → 광고주)</td></tr>
+          <tr><td>REST vs SQL API 같은 숫자</td><td><span class="s ok">✓ 147값 불일치 0</span> (10월 · 지표 10개 × 전체 · 매체 · 퍼널 · 브랜드×매체 + 낭비 · 광고그룹)</td></tr>
+          <tr><td>조인이 숫자를 부풀리나</td><td><span class="s ok">✓ 아니오</span> 매체 · 퍼널 · 브랜드×퍼널 · 광고주로 쪼갠 합 = 전체 82,763,486원 · 3,929건</td></tr>
+          <tr><td>조인 경로가 없으면</td><td>숫자를 만들지 않고 거절 (낭비 신호 × 달력 → HTTP 400)</td></tr>
+          <tr><td>이전 대조</td><td>Cube ↔ BigQuery 직접 계산 840값 일치 (12/9)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card"><h2>만드는 순서</h2><div class="sub">dbt 는 직접 작성. 적재 도구 · 설정은 막히면 AI로 빠르게 만들고 기록을 남긴다</div>
+    <div class="scroll"><table class="tbl2">
+      <tr><th>순서</th><th>만드는 것</th><th>상태</th></tr>
+      <tr><td>1</td><td>DuckDB 적재 도구 (3분 · 다시 돌려도 같은 결과) + CI용 표본 2주 데이터</td><td><span class="s ok">✓ 적재 도구</span></td></tr>
+      <tr><td>2</td><td>dbt 프로젝트 시작, 개발 DB 연결, 원천 선언 · 신선도</td><td><span class="s ok">✓ 11/27 (신선도는 12/3)</span></td></tr>
+      <tr><td>3</td><td>매체 staging 3개 → 통합 표 (contract)</td><td><span class="s ok">✓ 11/28 (Naver 는 12/14)</span></td></tr>
+      <tr><td>4</td><td>GA4 staging → 세션 · 주문 → 이름 · URL 이력 → <b>URL 매핑</b></td><td><span class="s ok">✓ 12/2 — GA4 staging 11/30, 세션 · 주문 12/1, 이력 · 매핑 12/2</span></td></tr>
+      <tr><td>5</td><td>귀속 → mart → 테스트 · 관문 G3~G5</td><td><span class="s ok">✓ 12/9</span></td></tr>
+      <tr><td>6</td><td>CI (GitHub Actions)</td><td><span class="s ok">✓ 11/30</span></td></tr>
+      <tr><td>7</td><td>BigQuery 전환 · DuckDB vs BigQuery 대조표</td><td><span class="s ok">✓ 12/9</span></td></tr>
+      <tr><td>8</td><td>incremental · Airflow · Cube</td><td><span class="s ok">✓ 12/9 ~ 12/15</span></td></tr>
+      <tr><td>9</td><td>Metabase 대시보드 · AI 챗봇</td><td><span class="s plan">○ 예정</span></td></tr>
+    </table></div>
+    <p class="principle"><b>한 줄 원칙</b> — 수집기가 바뀌어도 적재는 그대로, 원천이 바뀌어도 staging 아래는 그대로, DB가 바뀌어도 Cube 위는 그대로.</p>
+  </div>
+  <!-- LOCK-BODY END -->
 </main>
 <script>initTheme(document.getElementById('theme'));</script>
 </body>
