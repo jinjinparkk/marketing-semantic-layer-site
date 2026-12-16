@@ -45,17 +45,19 @@
   const data = await loadData(), tm = taskMap(data), today = todayISO();
   const cur = currentWeek(data, today), all = ratio(data.tasks);
   const kr = data.krs.map(k => krPct(k, tm));
+  // 전체 진척 = KR 평균 (작업 개수 비율은 작은 작업이 많아 실제보다 높게 나옴)
+  const overall = Math.round(kr.reduce((a, b) => a + b, 0) / kr.length);
   const plannedNow = data.tasks.filter(t => t.week <= today).length;
   const diff = all.d - plannedNow;
   const chkDone = data.checklist.filter(c => c.tasks.every(id => tm[id]?.status === 'done')).length;
   const dNext = dayDiff(today, cur.report);
 
-  document.getElementById('h1').textContent = `${mdw(today)} 기준 — ${all.pct}% 진행`;
+  document.getElementById('h1').textContent = `${mdw(today)} 기준 — ${overall}% 진행`;
   document.getElementById('obj').textContent = data.objective;
 
   document.getElementById('kpis').innerHTML = `
-    <div class="kpi hero"><div class="k">전체 진척</div><div class="v">${all.pct}<small>%</small></div>
-      <div class="d">작업 ${all.d} / ${all.n} · 공유 계획 대비 <span class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲ +' : '▼ '}${diff}</span></div>${meter(all.pct)}</div>
+    <div class="kpi hero"><div class="k">전체 진척</div><div class="v">${overall}<small>%</small></div>
+      <div class="d">KR 평균 · 작업 ${all.d} / ${all.n} · 공유 계획 대비 <span class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '▲ +' : '▼ '}${diff}</span></div>${meter(overall)}</div>
     <div class="kpi"><div class="k">KR1</div><div class="v">${kr[0]}<small>%</small></div>${meter(kr[0])}</div>
     <div class="kpi"><div class="k">KR2</div><div class="v">${kr[1]}<small>%</small></div>${meter(kr[1])}</div>
     <div class="kpi"><div class="k">다음 보고</div><div class="v">${dNext === 0 ? '오늘' : 'D-' + dNext}</div><div class="d">${mdw(cur.report)}</div></div>`;
